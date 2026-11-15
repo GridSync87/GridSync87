@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GridSync.id - Starting Grid & Giveaway Picker</title>
-  <!-- Library SheetJS untuk baca & tulis file Excel (.xlsx) -->
+  <!-- Library SheetJS untuk export hasil ke Excel (.xlsx) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <style>
     * {
@@ -27,7 +27,7 @@
     }
     .logo-wrapper {
       background: #ffffff;
-      padding: 14px 28px;
+      padding: 12px 28px;
       border-radius: 12px;
       box-shadow: 0 6px 20px rgba(255, 107, 0, 0.25);
       margin-bottom: 10px;
@@ -36,7 +36,7 @@
       justify-content: center;
     }
     .logo-wrapper svg {
-      height: 64px;
+      height: 56px;
       width: auto;
       display: block;
     }
@@ -52,8 +52,8 @@
       display: flex;
       justify-content: center;
       gap: 12px;
-      max-width: 640px;
-      margin: 0 auto 28px;
+      max-width: 580px;
+      margin: 0 auto 28px auto;
       background: #121824;
       padding: 6px;
       border-radius: 12px;
@@ -61,7 +61,7 @@
     }
     .tab-btn {
       flex: 1;
-      padding: 11px 16px;
+      padding: 11px 18px;
       background: transparent;
       color: #94a3b8;
       border: none;
@@ -90,75 +90,56 @@
     }
     .tab-section.active {
       display: block;
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.2s ease;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* GRID UTAMA */
-    .main-grid {
+    /* LAYOUT UTAMA: KIRI (INPUT) & KANAN (PENGATURAN) */
+    .app-layout {
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 360px 1fr;
       gap: 24px;
-      max-width: 1350px;
-      margin: 0 auto;
+      max-width: 1400px;
+      margin: 0 auto 24px auto;
+      align-items: strecht;
     }
     @media (max-width: 900px) {
-      .main-grid {
+      .app-layout {
         grid-template-columns: 1fr;
       }
     }
+
     .card {
       background: #121824;
       border-radius: 12px;
       padding: 20px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       border: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .card:last-child {
+      margin-bottom: 0;
     }
     .card h3 {
       margin: 0 0 14px;
-      font-size: 16px;
+      font-size: 15.5px;
       border-bottom: 1px solid #1e293b;
-      padding-bottom: 10px;
-      color: #fb923c; 
+      padding-bottom: 6px;
+      color: #fb923c;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-    .file-upload-box {
-      display: block;
-      border: 2px dashed #334155;
-      border-radius: 8px;
-      padding: 16px;
-      text-align: center;
-      background: #0f172a;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .file-upload-box:hover {
-      border-color: #f97316; 
-      background: #182232;
-    }
-    .file-upload-box input {
-      display: none;
-    }
-    .btn-link {
-      background: none;
-      border: none;
-      color: #fdba74; 
-      text-decoration: underline;
-      font-size: 13px;
-      cursor: pointer;
-      margin-top: 8px;
-      display: inline-block;
-    }
+
     textarea {
       width: 100%;
-      height: 150px;
-      margin-top: 12px;
-      padding: 10px;
+      height: 320px;
+      margin-top: 8px;
+      padding: 12px;
       background: #0f172a;
       color: #f8fafc;
       border: 1px solid #334155;
@@ -168,19 +149,21 @@
     }
     textarea:focus, select:focus, input:focus {
       outline: none;
-      border-color: #f97316; 
+      border-color: #f97316;
     }
+
     .badge-count {
       display: inline-block;
       background: #1e293b;
-      color: #fdba74; 
+      color: #fdba74;
       font-weight: 600;
       font-size: 13px;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 20px;
-      margin-top: 8px;
+      margin-top: 10px;
       border: 1px solid #334155;
     }
+
     .form-group {
       margin-bottom: 14px;
     }
@@ -195,10 +178,10 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13.5px;
+      font-size: 14px;
       color: #cbd5e1;
       cursor: pointer;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .checkbox-row input[type="checkbox"] {
       width: 16px;
@@ -208,24 +191,37 @@
     }
     select, input[type="number"], input[type="text"] {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       background: #0f172a;
       color: #f8fafc;
       border: 1px solid #334155;
       border-radius: 8px;
       font-size: 14px;
     }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      text-decoration: underline;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-link:hover {
+      color: #f8fafc;
+    }
+
     .btn-primary {
       width: 100%;
       padding: 12px;
-      background: linear-gradient(135deg, #f97316, #ea580c); 
+      background: linear-gradient(135deg, #f97316, #ea580c);
       color: #fff;
       border: none;
       border-radius: 8px;
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
       transition: transform 0.1s, opacity 0.2s;
     }
     .btn-primary:hover {
@@ -236,6 +232,7 @@
       opacity: 0.6;
       cursor: wait;
     }
+
     .btn-success {
       padding: 10px 18px;
       background: #16a34a;
@@ -260,12 +257,12 @@
       box-shadow: none;
     }
     .btn-secondary {
-      padding: 8px 14px;
+      padding: 9px 16px;
       background: #1e293b;
       color: #cbd5e1;
       border: 1px solid #334155;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -273,6 +270,13 @@
       background: #334155;
       color: #fff;
     }
+
+    
+    .results-section-full {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
     .results-header {
       display: flex;
       justify-content: space-between;
@@ -281,6 +285,7 @@
       gap: 12px;
       margin-bottom: 16px;
     }
+
     .groups-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -289,8 +294,8 @@
     .group-card {
       background: #121824;
       border-radius: 10px;
-      border-top: 4px solid #f97316; 
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      border-top: 4px solid #f97316;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
       overflow: hidden;
       border-left: 1px solid #1e293b;
       border-right: 1px solid #1e293b;
@@ -310,7 +315,7 @@
       font-size: 12px;
       background: #1e293b;
       padding: 2px 8px;
-      border-radius: 12px;
+      border-radius: 10px;
       color: #94a3b8;
     }
     .group-list {
@@ -321,7 +326,7 @@
     .group-list li {
       padding: 9px 14px;
       border-bottom: 1px solid #1e293b;
-      font-size: 13.5px;
+      font-size: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -337,17 +342,17 @@
     }
     .gate-badges {
       display: flex;
-      gap: 5px;
+      gap: 6px;
     }
     .badge-gate {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: bold;
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
       min-width: 52px;
       text-align: center;
     }
-    .badge-gate.m1 { background: #7c2d12; color: #fdba74; border: 1px solid #9a3412; } 
+    .badge-gate.m1 { background: #7c2d12; color: #fdba74; border: 1px solid #9a3412; }
     .badge-gate.m2 { background: #14532d; color: #86efac; border: 1px solid #166534; }
 
     .empty-state {
@@ -364,30 +369,28 @@
       background: radial-gradient(circle at top, #1e293b 0%, #121824 75%);
       border: 1px solid #334155;
       border-radius: 14px;
-      padding: 36px 24px;
+      padding: 32px 24px;
       text-align: center;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      position: relative;
-      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
     }
     .stage-label {
       font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       color: #fb923c;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .rolling-display {
       background: #090d16;
       border: 2px solid #f97316;
       border-radius: 12px;
-      padding: 24px 20px;
+      padding: 22px;
       font-size: 28px;
       font-weight: 800;
       color: #ffffff;
-      min-height: 92px;
+      min-height: 90px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -421,7 +424,6 @@
       font-weight: 800;
       text-transform: uppercase;
       color: #fb923c;
-      letter-spacing: 0.5px;
     }
     .winner-title {
       font-size: 16px;
@@ -445,9 +447,7 @@
       animation: fall linear forwards;
     }
     @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(720deg);
-      }
+      to { transform: translateY(105vh) rotate(720deg); }
     }
   </style>
 </head>
@@ -471,13 +471,13 @@
         <text x="247" y="142" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="22.5" fill="#042347" letter-spacing="0.4">STARTING GRID GENERATOR</text>
       </svg>
     </div>
-    <p>Official Race Grid and event Giveaway </p>
+    <p>Official Starting Grid & Event Giveaway Suite</p>
   </div>
 
-  <!-- NAVIGASI ANTAR HALAMAN -->
+  <!-- NAVIGASI TAB HALAMAN -->
   <div class="nav-tabs">
     <button type="button" class="tab-btn active" data-target="gridSection">
-      🏁 Starting Grid 
+      🏁 Starting Grid (Moto 1 & 2)
     </button>
     <button type="button" class="tab-btn" data-target="giveawaySection">
       🎁 Giveaway Comment Picker
@@ -485,24 +485,17 @@
   </div>
 
   <!-- =========================================================
-       HALAMAN 1: STARTING GRID RANDOMIZER
+       HALAMAN 1: STARTING GRID RANDOMIZER (NATURAL FULL-PAGE SCROLL)
   ========================================================= -->
   <div id="gridSection" class="tab-section active">
-    <div class="main-grid">
-      <!-- PANEL KIRI -->
+    <!-- BAGIAN ATAS: INPUT PESERTA (KIRI) & PENGATURAN (KANAN) -->
+    <div class="app-layout">
+      <!-- PANEL KIRI: INPUT NAMA PESERTA -->
       <div>
         <div class="card">
           <h3>1. Data Peserta / Pembalap</h3>
-          <label class="file-upload-box" for="excelFile">
-            <div style="font-weight: 600; color: #fdba74;">Klik untuk Upload File Excel (.xlsx / .csv)</div>
-            <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">Membaca daftar pembalap pada kolom pertama</div>
-            <input type="file" id="excelFile" accept=".xlsx, .xls, .csv">
-          </label>
-          <div style="text-align: center;">
-            <button type="button" class="btn-link" id="downloadTemplateBtn">Download Contoh Template Excel</button>
-          </div>
-
-          <textarea id="participantsInput" placeholder="Atau ketik/paste daftar pembalap di sini (1 baris = 1 pembalap)...">Rider 01 - Andi
+          <div style="font-size: 13px; color: #94a3b8; margin-bottom: 6px;">Ketik atau paste daftar nama pembalap (1 baris = 1 pembalap)</div>
+          <textarea id="participantsInput" placeholder="Rider 01 - Andi&#10;Rider 02 - Budi&#10;Rider 03 - Citra&#10;Rider 04 - Dimas">Rider 01 - Andi
 Rider 02 - Budi
 Rider 03 - Citra
 Rider 04 - Dimas
@@ -514,53 +507,56 @@ Rider 09 - Indra
 Rider 10 - Joko
 Rider 11 - Kevin
 Rider 12 - Linda</textarea>
-          <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
             <span class="badge-count" id="totalCountBadge">Total Peserta: 12</span>
+            <button type="button" class="btn-link" id="clearParticipantsBtn">Kosongkan</button>
           </div>
         </div>
+      </div>
 
+      <!-- PANEL KANAN: PENGATURAN & TOMBOL START -->
+      <div>
         <div class="card">
-          <h3>2. Pengaturan Grup</h3>
+          <h3>2. Pengaturan </h3>
           <div class="form-group">
-            <label>Awali Nama Grup Dengan:</label>
-            <input type="text" id="groupPrefix" value="Kelas / Grup" placeholder="Contoh: Kelas, Grup, Heat">
+            <label>Awali Nama Grup:</label>
+            <input type="text" id="groupPrefix" value="Kelas / Grup">
           </div>
-
           <div class="form-group">
-            <label>Metode Pembagian Grup:</label>
+            <label>Metode Pembagian:</label>
             <select id="splitMode">
               <option value="byCount">Berdasarkan Jumlah Grup</option>
-              <option value="byCapacity">Berdasarkan Maksimal per Grup</option>
+              <option value="byCapacity">Berdasarkan Maks per Grup</option>
             </select>
           </div>
-
           <div id="modeByCountBox" class="form-group">
             <label>Jumlah Grup:</label>
             <input type="number" id="numGroups" value="1" min="1" max="100">
           </div>
-
           <div id="modeByCapacityBox" class="form-group" style="display: none;">
-            <label>Maksimal Peserta per Grup:</label>
+            <label>Maks. Peserta per Grup:</label>
             <input type="number" id="maxPerGroup" value="12" min="1" max="100">
           </div>
-
-          <button type="button" class="btn-primary" id="randomizeBtn">START</button>
+          <button type="button" class="btn-primary" id="randomizeBtn" style="margin-top: 6px;">
+            🚀 START DRAWING
+          </button>
         </div>
       </div>
+    </div>
 
-      <!-- PANEL KANAN -->
-      <div>
+    <!-- BAGIAN BAWAH: HASIL DRAWING (FULL LEBAR & ALAMI) -->
+    <div class="results-section-full">
+      <div class="card">
         <div class="results-header">
-          <h2 style="margin: 0; font-size: 20px; color: #f8fafc;">Hasil Grid Start Moto 1 & Moto 2</h2>
+          <h3 style="margin: 0; border: none; padding: 0;">Hasil Drawing Start Moto 1 & Moto 2</h3>
           <button type="button" class="btn-success" id="exportExcelBtn" disabled>
             Download Hasil (.xlsx)
           </button>
         </div>
-
         <div id="resultsContainer">
           <div class="empty-state">
-            <div style="font-size: 16px; font-weight: 600; margin-bottom: 6px; color: #94a3b8;">Belum Ada Data Acakan</div>
-            <div>Masukkan daftar pembalap di kiri, lalu klik tombol <b style="color: #fb923c;">"START"</b>.</div>
+            <div style="font-size: 16px; font-weight: 600; margin-bottom: 6px; color: #94a3b8;">Belum Ada Data </div>
+            <div>Masukkan daftar pembalap di kiri, atur jumlah grup di atas, lalu klik tombol <b style="color: #fb923c;">"START DRAWING"</b>.</div>
           </div>
         </div>
       </div>
@@ -571,16 +567,15 @@ Rider 12 - Linda</textarea>
        HALAMAN 2: GIVEAWAY COMMENT PICKER
   ========================================================= -->
   <div id="giveawaySection" class="tab-section">
-    <div class="main-grid">
+    <div class="app-layout">
       <!-- PANEL KIRI GIVEAWAY -->
       <div>
         <div class="card">
           <h3>1. Daftar Komentar / Peserta</h3>
-          <div style="font-size: 12.5px; color: #94a3b8; line-height: 1.5;">
-            Copy-paste daftar komentar dari Instagram/YouTube atau nama peserta (1 baris = 1 komentar). Format bebas, misal: <code style="color:#fdba74;">@username - komentar</code> atau langsung nama peserta.
+          <div style="font-size: 12.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 6px;">
+            Paste komentar (1 baris = 1 akun), misal: <code style="color:#fdba74;">@akun - komentar</code>
           </div>
-
-          <textarea id="commentsInput" style="height: 190px;" placeholder="Paste daftar komentar atau nama di sini...">@andi_racing - Bismillah menang jersey!
+          <textarea id="commentsInput" style="height: 200px;" placeholder="Paste daftar komentar di sini...">@andi_racing - Bismillah menang jersey!
 @budi.speed - Gaspol terus eventnya mantap
 @citra_kids - Ikut meramaikan giveaway #aspina
 @dimas.rider - Semoga rezeki anak sholeh
@@ -590,41 +585,35 @@ Rider 12 - Linda</textarea>
 @gita.putri - Bismillah dapat doorprize
 @hendra_mx - Keren banget acaranya min
 @indra.pamekasan - Gas terus bosku!</textarea>
-
           <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
             <span class="badge-count" id="validEntriesBadge">Peserta Valid: 9</span>
-            <button type="button" class="btn-link" style="color: #94a3b8; margin-top: 0;" id="clearCommentsBtn">Kosongkan</button>
+            <button type="button" class="btn-link" id="clearCommentsBtn">Kosongkan</button>
           </div>
         </div>
 
         <div class="card">
           <h3>2. Aturan Undian</h3>
           <div class="form-group">
-            <label>Judul Hadiah / Doorprize (Opsional):</label>
-            <input type="text" id="prizeTitleInput" placeholder="Contoh: Juara 1 - Helm Fullface / Jersey">
+            <label>Judul Hadiah / Doorprize:</label>
+            <input type="text" id="prizeTitleInput" placeholder="Contoh: Jersey Eksklusif ASPINA">
           </div>
-
           <div class="form-group">
-            <label>Jumlah Pemenang Sekaligus:</label>
+            <label>Jumlah Pemenang:</label>
             <input type="number" id="winnerCountInput" value="1" min="1" max="50">
           </div>
-
           <div class="form-group">
-            <label>Filter Kata Kunci Wajib (Opsional):</label>
-            <input type="text" id="keywordFilterInput" placeholder="Contoh: #aspina (kosongkan jika bebas)">
+            <label>Filter Kata Kunci (Opsional):</label>
+            <input type="text" id="keywordFilterInput" placeholder="#aspina (kosongkan jika bebas)">
           </div>
-
           <label class="checkbox-row">
             <input type="checkbox" id="filterDuplicateCheck" checked>
             <span>Filter duplikat (1 akun = 1 peluang)</span>
           </label>
-
-          <label class="checkbox-row">
+          <label class="checkbox-row" style="margin-bottom: 14px;">
             <input type="checkbox" id="excludePastWinnersCheck" checked>
             <span>Keluarkan pemenang yang sudah menang</span>
           </label>
-
-          <button type="button" class="btn-primary" id="pickWinnerBtn" style="margin-top: 8px;">
+          <button type="button" class="btn-primary" id="pickWinnerBtn">
             🎲 ACAK PEMENANG GIVEAWAY
           </button>
         </div>
@@ -640,18 +629,19 @@ Rider 12 - Linda</textarea>
           </div>
         </div>
 
-        <div class="results-header">
-          <h2 style="margin: 0; font-size: 18px; color: #f8fafc;">Daftar Pemenang Terpilih (<span id="winnersTotalCount">0</span>)</h2>
-          <div style="display: flex; gap: 8px;">
-            <button type="button" class="btn-secondary" id="resetWinnersBtn">Reset Riwayat</button>
-            <button type="button" class="btn-success" id="exportWinnersBtn" disabled>Download Pemenang (.xlsx)</button>
+        <div class="card">
+          <div class="results-header">
+            <h3 style="margin: 0; border: none; padding: 0;">Daftar Pemenang Terpilih (<span id="winnersTotalCount">0</span>)</h3>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn-secondary" id="resetWinnersBtn">Reset</button>
+              <button type="button" class="btn-success" id="exportWinnersBtn" disabled>Download (.xlsx)</button>
+            </div>
           </div>
-        </div>
-
-        <div id="winnersContainer">
-          <div class="empty-state" style="padding: 40px 20px;">
-            <div style="font-size: 15px; font-weight: 600; color: #94a3b8;">Belum Ada Pemenang</div>
-            <div style="font-size: 13px; margin-top: 4px;">Hasil pemenang yang terpilih akan tercatat otomatis di sini.</div>
+          <div id="winnersContainer">
+            <div class="empty-state" style="padding: 40px 20px;">
+              <div style="font-size: 15px; font-weight: 600; color: #94a3b8;">Belum Ada Pemenang</div>
+              <div style="font-size: 13px; margin-top: 4px;">Hasil pemenang akan tercatat otomatis di sini.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -703,9 +693,9 @@ Rider 12 - Linda</textarea>
       }
 
       // STARTING GRID LOGIC
-      const excelFileInput = document.getElementById('excelFile');
       const participantsInput = document.getElementById('participantsInput');
       const totalCountBadge = document.getElementById('totalCountBadge');
+      const clearParticipantsBtn = document.getElementById('clearParticipantsBtn');
       const splitModeSelect = document.getElementById('splitMode');
       const modeByCountBox = document.getElementById('modeByCountBox');
       const modeByCapacityBox = document.getElementById('modeByCapacityBox');
@@ -715,7 +705,6 @@ Rider 12 - Linda</textarea>
       const randomizeBtn = document.getElementById('randomizeBtn');
       const exportExcelBtn = document.getElementById('exportExcelBtn');
       const resultsContainer = document.getElementById('resultsContainer');
-      const downloadTemplateBtn = document.getElementById('downloadTemplateBtn');
 
       let generatedGroups = [];
 
@@ -733,6 +722,11 @@ Rider 12 - Linda</textarea>
 
       participantsInput.addEventListener('input', updateCountBadge);
 
+      clearParticipantsBtn.addEventListener('click', () => {
+        participantsInput.value = '';
+        updateCountBadge();
+      });
+
       splitModeSelect.addEventListener('change', () => {
         if (splitModeSelect.value === 'byCount') {
           modeByCountBox.style.display = 'block';
@@ -741,86 +735,6 @@ Rider 12 - Linda</textarea>
           modeByCountBox.style.display = 'none';
           modeByCapacityBox.style.display = 'block';
         }
-      });
-
-      excelFileInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        if (file.name.toLowerCase().endsWith('.csv') && typeof XLSX === 'undefined') {
-          const textReader = new FileReader();
-          textReader.onload = function(ev) {
-            const lines = ev.target.result.split(/\r?\n/).map(l => l.split(',')[0].replace(/^"|"$/g, '').trim()).filter(Boolean);
-            if (lines.length > 0 && ['nama', 'peserta', 'pembalap', 'rider', 'no', 'nama pembalap'].includes(lines[0].toLowerCase())) {
-              lines.shift();
-            }
-            if (lines.length > 0) {
-              participantsInput.value = lines.join('\n');
-              updateCountBadge();
-            }
-          };
-          textReader.readAsText(file);
-          return;
-        }
-
-        if (typeof XLSX === 'undefined') {
-          alert('Koneksi internet diperlukan untuk membaca file .xlsx. Gunakan format .csv atau copy-paste langsung.');
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = function(event) {
-          const data = new Uint8Array(event.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
-
-          let names = [];
-          rows.forEach((row, index) => {
-            if (row && row[0] !== undefined && row[0] !== null) {
-              const val = String(row[0]).trim();
-              if (index === 0 && ['nama', 'peserta', 'pembalap', 'rider', 'no', 'nama pembalap'].includes(val.toLowerCase())) {
-                return;
-              }
-              if (val !== '') names.push(val);
-            }
-          });
-
-          if (names.length > 0) {
-            participantsInput.value = names.join('\n');
-            updateCountBadge();
-          } else {
-            alert('File kosong atau tidak ditemukan data pada kolom pertama.');
-          }
-        };
-        reader.readAsArrayBuffer(file);
-      });
-
-      downloadTemplateBtn.addEventListener('click', () => {
-        const templateData = [
-          ['Nama Pembalap'],
-          ['Andi Pratama'],
-          ['Budi Santoso'],
-          ['Citra Lestari'],
-          ['Dimas Anggara'],
-          ['Eko Saputra'],
-          ['Fajar Nugroho'],
-          ['Gita Permata'],
-          ['Hendra Wijaya'],
-          ['Indra Kusuma'],
-          ['Joko Susilo'],
-          ['Kevin Sanjaya']
-        ];
-
-        if (typeof XLSX === 'undefined') {
-          downloadCSVFallback(templateData, 'Template_Pembalap_RotasiGate.csv');
-          return;
-        }
-
-        const ws = XLSX.utils.aoa_to_sheet(templateData);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'Daftar Pembalap');
-        XLSX.writeFile(wb, 'Template_Pembalap_RotasiGate.xlsx');
       });
 
       function generateGroups() {
@@ -896,7 +810,7 @@ Rider 12 - Linda</textarea>
           if (ticks >= 5) {
             clearInterval(interval);
             randomizeBtn.disabled = false;
-            randomizeBtn.textContent = 'ACAK & ROTASI GATE START';
+            randomizeBtn.textContent = '🚀 START DRAWING';
           }
         }, 80);
       });
@@ -1060,7 +974,7 @@ Rider 12 - Linda</textarea>
           winnersContainer.innerHTML = `
             <div class="empty-state" style="padding: 40px 20px;">
               <div style="font-size: 15px; font-weight: 600; color: #94a3b8;">Belum Ada Pemenang</div>
-              <div style="font-size: 13px; margin-top: 4px;">Hasil pemenang yang terpilih akan tercatat otomatis di sini.</div>
+              <div style="font-size: 13px; margin-top: 4px;">Hasil pemenang akan tercatat otomatis di sini.</div>
             </div>
           `;
           return;
